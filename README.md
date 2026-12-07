@@ -4,7 +4,7 @@ Google 공식 [`chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-d
 
 기본 `--autoConnect` 옵션이 포함되어 있어, 빈 테스트 창이 아니라 **내가 평소 쓰던 실제 Chrome 창**에 AI 에이전트가 직접 붙어 아래 작업을 스스로 수행할 수 있습니다.
 
-- `chrome://extensions` 새로고침 및 크롬 확장 프로그램 직접 테스트
+- 크롬 확장 프로그램 리로드·팝업 실행·Service Worker 디버깅 (`--categoryExtensions` 기본 포함)
 - 콘솔 에러(소스맵 스택 트레이스) 및 네트워크(403/500) 응답 자동 확인
 - 성능(LCP) 트레이스 기록 및 메모리 누수 분석
 - 클릭·입력·화면 검증 자동화
@@ -17,7 +17,7 @@ Google 공식 [`chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-d
 1. 이 저장소를 ZIP으로 다운로드해 압축을 풉니다.
 2. **`install.bat`을 더블클릭**하고 `1`(자동 감지)을 누릅니다.
    - 기존 설정 파일은 자동으로 `.bak` 백업 후 안전하게 병합됩니다.
-   - Google 사용 통계·CrUX 전송 비활성화 옵션(`--no-usage-statistics --no-performance-crux`)이 기본 적용됩니다.
+   - 확장 프로그램 테스트 옵션(`--categoryExtensions`)과 Google 사용 통계·CrUX 전송 비활성화 옵션(`--no-usage-statistics --no-performance-crux`)이 기본 적용됩니다.
 3. 설치가 끝나면 클립보드에 자동 복사된 주소를 Chrome 주소창에 `Ctrl+V` 합니다:
    ```text
    chrome://inspect/#remote-debugging
@@ -59,7 +59,7 @@ Antigravity, Claude Code, Cursor, Codex 채팅창에 이 GitHub 주소를 붙여
 
 ## English Summary
 
-One-click Windows installer for Google's official [`chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp) with `--autoConnect`, `--no-usage-statistics`, and `--no-performance-crux`.
+One-click Windows installer for Google's official [`chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp) with `--autoConnect`, `--categoryExtensions`, `--no-usage-statistics`, and `--no-performance-crux`.
 
 1. Download this repository and double-click **`install.bat`** (auto-detects Antigravity, Cursor, Claude Desktop, Claude Code, and Gemini CLI; automatically backs up existing JSON configs before merging).
 2. Paste `chrome://inspect/#remote-debugging` into Chrome (auto-copied to clipboard) and enable **Allow remote debugging for this browser instance**.

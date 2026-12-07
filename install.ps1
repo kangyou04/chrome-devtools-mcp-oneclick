@@ -3,6 +3,7 @@ param(
     [ValidateSet("menu", "auto", "all", "antigravity", "cursor", "claude-desktop", "claude-code", "gemini-cli")]
     [string]$Target = "menu",
     [switch]$NoAutoConnect,
+    [switch]$NoExtensions,
     [switch]$SkipWarmup,
     [switch]$DryRun,
     [string]$HomeOverride = ""
@@ -111,6 +112,9 @@ if ($Target -eq "all") {
 $mcpArgs = @("-y", "chrome-devtools-mcp@latest")
 if (-not $NoAutoConnect) {
     $mcpArgs += "--autoConnect"
+}
+if (-not $NoExtensions) {
+    $mcpArgs += "--categoryExtensions"
 }
 $mcpArgs += "--no-usage-statistics"
 $mcpArgs += "--no-performance-crux"
