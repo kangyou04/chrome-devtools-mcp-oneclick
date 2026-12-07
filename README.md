@@ -46,6 +46,11 @@ Antigravity, Claude Code, Cursor, Codex 채팅창에 이 GitHub 주소를 붙여
 ## 제거 방법 (원복)
 - **`uninstall.bat`**을 더블클릭하면 등록된 `chrome-devtools` 항목만 깔끔하게 제거합니다. (제거 전 `.bak` 자동 백업)
 
+## 실전 활용 & 프로필 분리 팁
+
+- **Performance Trace 적극 활용**: 콘솔 에러 확인뿐 아니라, 페이지 리로드 한 번으로 **네트워크 워터폴 + LCP(최대 콘텐츠풀 페인트) 원인**을 함께 기록해 AI 에이전트에 넘기면 성능 병목 분석 속도가 크게 빨라집니다.
+- **디버깅 전용 Chrome 프로필 분리 권장**: 평소 로그인해 두는 메인 Chrome 프로필과 겹치면 세션·쿠키가 꼬이거나 민감한 탭이 노출될 수 있습니다. Chrome 우측 상단 프로필 메뉴에서 **AI 디버깅 전용 프로필**을 하나 따로 만들어 `chrome://inspect/#remote-debugging`을 켜두고 사용하시는 것을 권장합니다.
+
 ## 필수 요구사항 및 보안 주의사항
 - **요구사항**: Windows 10/11, Node.js (LTS 권장), Google Chrome
 - **보안 주의**: Chrome 원격 디버깅을 켜면 연결된 AI 에이전트가 열린 탭의 내용을 읽고 조작할 수 있습니다. 금융·민감한 개인정보 탭은 별도 프로필로 분리해서 사용하시고, 사용하지 않을 때는 `chrome://inspect/#remote-debugging` 체크를 해제해 두세요.
